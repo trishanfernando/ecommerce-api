@@ -68,7 +68,7 @@ def add_to_cart(data: CartAdd, response: Response, db: Session = Depends(get_db)
 
 
 @router.get("", response_model=list[CartItemOut])
-def list_cart(
+def get_cart(
     customer_id: int | None = Query(default=None, gt=0),
     product_id: int | None = Query(default=None, gt=0),
     skip: int = Query(default=0, ge=0),

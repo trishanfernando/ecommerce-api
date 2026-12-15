@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/products/{{product_id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Road Shoes",
+      "price": 1999,
+      "category": "shoes"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 9000

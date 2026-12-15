@@ -1,0 +1,8 @@
+$kind: collection
+description: Run folders in order. Ids are saved automatically into collection variables.
+variables:
+  baseUrl: http://localhost:3000
+  product_id: ""
+  product2_id: ""
+  customer_id: ""
+  email: ""

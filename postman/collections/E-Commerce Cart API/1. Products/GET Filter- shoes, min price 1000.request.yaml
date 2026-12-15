@@ -1,0 +1,12 @@
+$kind: http-request
+name: "GET Filter: shoes, min price 1000"
+url: "{{baseUrl}}/products?category=shoes&min_price=1000"
+method: GET
+queryParams:
+  category: shoes
+  min_price: "1000"
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 5000

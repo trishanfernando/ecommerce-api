@@ -28,7 +28,7 @@ def save(db: Session):
 
 
 @router.post("", response_model=CustomerOut, status_code=201)
-def create_customer(data: CustomerCreate, db: Session = Depends(get_db)):
+def post_customer(data: CustomerCreate, db: Session = Depends(get_db)):
     if email_taken(db, data.email):
         raise HTTPException(status_code=409, detail="Email already registered")
 
@@ -40,7 +40,7 @@ def create_customer(data: CustomerCreate, db: Session = Depends(get_db)):
 
 
 @router.get("", response_model=list[CustomerOut])
-def list_customers(
+def get_customers(
     skip: int = Query(default=0, ge=0),
     limit: int = Query(default=20, ge=1, le=100),
     db: Session = Depends(get_db),
@@ -58,7 +58,7 @@ def get_customer(customer_id: int, db: Session = Depends(get_db)):
 
 
 @router.put("/{customer_id}", response_model=CustomerOut)
-def replace_customer(customer_id: int, data: CustomerCreate, db: Session = Depends(get_db)):
+def put_customer(customer_id: int, data: CustomerCreate, db: Session = Depends(get_db)):
     customer = db.get(Customer, customer_id)
     if customer is None:
         raise HTTPException(status_code=404, detail="Customer not found")

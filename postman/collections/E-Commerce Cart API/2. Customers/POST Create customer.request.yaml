@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/customers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Asha",
+      "email": "{{email}}",
+      "phone": "9876543210"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set("email", "demo" + Date.now() + "@example.com");
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", function () { pm.response.to.have.status(201); });
+      if (pm.response.code < 300) { pm.collectionVariables.set("customer_id", pm.response.json().customer_id); }
+    language: text/javascript
+order: 1000

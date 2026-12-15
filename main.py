@@ -4,6 +4,7 @@ from fastapi.responses import JSONResponse
 from config import settings
 from database import check_db,engine
 from routers import cart, customers, products
+from fastapi.routing import APIRoute
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -16,7 +17,11 @@ async def lifespan(app: FastAPI):
     engine.dispose()
     print("Database connections closed")
 
-app = FastAPI(lifespan=lifespan)
+def short_id(route: APIRoute) -> str:
+    """Use the Python function name as the operation id, for example create_product."""
+    return route.name
+
+app = FastAPI(lifespan=lifespan, generate_unique_id_function=short_id)
 app.include_router(products.router)
 app.include_router(customers.router)
 app.include_router(cart.router)

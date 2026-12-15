@@ -11,7 +11,7 @@ router = APIRouter(prefix="/products", tags=["products"])
 
 
 @router.post("", response_model=ProductOut, status_code=201)
-def create_product(data: ProductCreate, db: Session = Depends(get_db)):
+def post_product(data: ProductCreate, db: Session = Depends(get_db)):
     product = Product(**data.model_dump())
     db.add(product)
     db.commit()
@@ -20,7 +20,7 @@ def create_product(data: ProductCreate, db: Session = Depends(get_db)):
 
 
 @router.get("", response_model=list[ProductOut])
-def list_products(
+def get_products(
     category: str | None = None,
     min_price: Decimal | None = Query(default=None, ge=0),
     max_price: Decimal | None = Query(default=None, ge=0),
@@ -53,7 +53,7 @@ def get_product(product_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Product not found")
     return product
 @router.put("/{product_id}", response_model=ProductOut)
-def replace_product(product_id: int, data: ProductCreate, db: Session = Depends(get_db)):
+def put_product(product_id: int, data: ProductCreate, db: Session = Depends(get_db)):
     product = db.get(Product, product_id)
     if product is None:
         raise HTTPException(status_code=404, detail="Product not found")
